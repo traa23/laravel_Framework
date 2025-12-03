@@ -36,37 +36,54 @@ edit pelanggan
                         <form action="{{route('user.update', $dataUser->id)}}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="row mb-4">
-                                <div class="col-lg-4 col-sm-6">
-                                    <!-- First Name -->
-                                    <div class="mb-3">
-                                        <label for="name" class="form-label">Nama Lengkap</label>
-                                        <input name="name" type="text" id="name" class="form-control"value="{{ $dataUser->name }}" required>
-                                    </div>
 
-                                    <!-- Last Name -->
-                                    <div class="mb-3">
-                                        <label for="email" class="form-label">Email</label>
-                                        <input name="email" type="text" id="email" class="form-control" value="{{ $dataUser->email }}"required>
-                                    </div>
-                                </div>
+                            <!-- Name -->
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nama Lengkap</label>
+                                <input name="name" type="text" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $dataUser->name) }}" required>
+                                @error('name')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                                    <!-- Phone -->
-                                    <div class="mb-3">
-                                        <label for="password" class="form-label">Password</label>
-                                        <input name="phone" type="text" id="phone"value="{{ $dataUser->phone }}" class="form-control">
-                                    </div>
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input name="email" type="email" id="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email', $dataUser->email) }}" required>
+                                @error('email')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                                    <!-- Buttons -->
-                                    <div class="">
-                                        <button type="submit" class="btn btn-primary">Simpan</button>
-                                        <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
-                                    </div>
-                                </div>
+                            <!-- Password (Optional) -->
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password (Kosongkan jika tidak diubah)</label>
+                                <input name="password" type="password" id="password" class="form-control @error('password') is-invalid @enderror">
+                                @error('password')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Role -->
+                            <div class="mb-3">
+                                <label for="role" class="form-label">Role</label>
+                                <select name="role" id="role" class="form-control @error('role') is-invalid @enderror" required>
+                                    <option value="">-- Pilih Role --</option>
+                                    <option value="user" {{ old('role', $dataUser->role) === 'user' ? 'selected' : '' }}>User</option>
+                                    <option value="admin" {{ old('role', $dataUser->role) === 'admin' ? 'selected' : '' }}>Admin</option>
+                                </select>
+                                @error('role')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                                <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
                             </div>
                         </form>
                     </div>
-
                 </div>
             </div>
         </div>
