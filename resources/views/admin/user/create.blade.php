@@ -38,54 +38,63 @@
                 <div class="card-body">
                     <form action="{{ route('user.store') }}" method="POST">
                         @csrf
-                        <div class="row mb-4">
-                            <div class="col-lg-4 col-sm-6">
-                                <!-- First Name -->
-                                <div class="mb-4">
-                                    <div class="col-lg-8 col-sm-6">
-                                        <label for="name" class="form-label">Nama Lengkap</label>
-                                        <input name="name" id="name" class="form-control" required>
-                                    </div>
 
-                                    <!-- Email -->
-                                    <div class="col-lg-8 col-sm-6">
-                                        <div class="mb-3">
-                                            <label for="email" class="form-label">Email</label>
-                                            <input name="email" id="email" class="form-control" required>
-                                        </div>
-                                    </div>
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nama Lengkap</label>
+                            <input name="name" id="name" type="text" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
+                            @error('name')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                                    <!-- password -->
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input name="email" id="email" type="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required>
+                            @error('email')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                                    <div class="col-lg-8 col-sm-6">
-                                        <div class="mb-3">
-                                            <label for="password" class="form-label">password</label>
-                                            <input name="password" id="password" type="password" class="form-control"
-                                                required>
-                                        </div>
-                                    </div>
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input name="password" id="password" type="password" class="form-control @error('password') is-invalid @enderror" required>
+                            @error('password')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                                    <!-- password -->
+                        <!-- Password Confirmation -->
+                        <div class="mb-3">
+                            <label for="password_confirmation" class="form-label">Konfirmasi Password</label>
+                            <input name="password_confirmation" id="password_confirmation" type="password" class="form-control @error('password_confirmation') is-invalid @enderror" required>
+                            @error('password_confirmation')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                                    <div class="col-lg-8 col-sm-6">
-                                        <div class="mb-3">
-                                            <label for="password_confirmation" class="form-label">password
-                                                confirmation</label>
-                                            <input name="password_confirmation" id="password_confirmation" type="password"
-                                                class="form-control" required>
-                                        </div>
-                                    </div>
+                        <!-- Role -->
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Role</label>
+                            <select name="role" id="role" class="form-control @error('role') is-invalid @enderror" required>
+                                <option value="">-- Pilih Role --</option>
+                                <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>User</option>
+                                <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin</option>
+                            </select>
+                            @error('role')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                                    <!-- Buttons -->
-                                    <div class="">
-                                        <button type="submit" class="btn btn-primary">Simpan</button>
-                                        <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
-                                    </div>
-                                </div>
-                            </div>
+                        <!-- Buttons -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                            <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
+                        </div>
                     </form>
                 </div>
-
             </div>
         </div>
     </div>

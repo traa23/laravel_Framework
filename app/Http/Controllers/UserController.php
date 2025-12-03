@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\User;
@@ -31,9 +30,17 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        $data['name'] = $request->name;
-        $data['email'] = $request->email;
-        $data['password'] = $data['password'] = Hash::make($request->password);
+        $request->validate([
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email',
+            'password' => 'required|min:8|confirmed',
+            'role'     => 'required|in:user,admin',
+        ]);
+
+        $data['name']     = $request->name;
+        $data['email']    = $request->email;
+        $data['password'] = Hash::make($request->password);
+        $data['role']     = $request->role;
 
         User::create($data);
 
@@ -62,22 +69,26 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $id = $id;
+        $request->validate([
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email,' . $id,
+            'password' => 'nullable|min:8',
+            'role'     => 'required|in:user,admin',
+        ]);
+
         $user = User::findOrFail($id);
 
-        $user->name = $request->name;
+        $user->name  = $request->name;
         $user->email = $request->email;
-        //ini tidak boleh kosong atau null
-        //$user->password = $request->password;
+        $user->role  = $request->role;
 
-        //versi tidak eror
+        // Update password hanya jika diisi
         if ($request->filled('password')) {
-            $user->password = bcrypt($request->password); // gunakan bcrypt untuk hashing
+            $user->password = Hash::make($request->password);
         }
 
         $user->save();
         return redirect()->route('user.index')->with('success', 'Data Berhasil Diupdate!');
-
     }
 
     /**
